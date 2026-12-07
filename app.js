@@ -90,7 +90,7 @@ const inactiveStates = {
 
 async function startChat(params, fromForm = false) {
   const conversation = byId('bot-view');
-  conversation.dataset.handoff = String(fromForm);
+  conversation.dataset.handoff = 'false';
   byId('home').hidden = true;
   byId('form-view').hidden = true;
   conversation.hidden = false;
@@ -108,6 +108,7 @@ async function startChat(params, fromForm = false) {
     });
     addMessage(message);
     const linked = status === 'linked' || status === 'already_linked';
+    conversation.dataset.handoff = String(fromForm && linked);
     byId('chat-status').textContent = linked ? 'Диалог связан с заявкой' : inactiveStates[status] ?? 'Ожидает заявку';
     byId('link-state').textContent = linked
       ? 'Бот получил имя из тестовой заявки. Телефон повторно вводить не нужно.'
