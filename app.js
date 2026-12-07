@@ -17,7 +17,7 @@ byId('open-bot').addEventListener('click', event => {
   const start = pendingStart;
   pendingStart = undefined;
   byId('crm-result').close();
-  startChat(new URLSearchParams({ start }));
+  startChat(new URLSearchParams({ start }), true);
 });
 
 function formFeedback(message = '') {
@@ -88,10 +88,12 @@ const inactiveStates = {
   chat_already_linked: 'В диалоге уже есть заявка',
 };
 
-async function startChat(params) {
+async function startChat(params, fromForm = false) {
+  const conversation = byId('bot-view');
+  conversation.dataset.handoff = String(fromForm);
   byId('home').hidden = true;
   byId('form-view').hidden = true;
-  byId('bot-view').hidden = false;
+  conversation.hidden = false;
   window.scrollTo(0, 0);
   byId('bot-title').focus({ preventScroll: true });
   document.dispatchEvent(new Event('bot-view-opened'));
