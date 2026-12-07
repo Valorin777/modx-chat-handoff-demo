@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Заявка и диалог</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./film.js" defer></script>
+  <script src="./demo-api.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#bench">Перейти к заявке</a>
+  <header class="top">
+    <span class="top-blur top-blur-soft" aria-hidden="true"></span><span class="top-blur top-blur-mid" aria-hidden="true"></span><span class="top-blur top-blur-deep" aria-hidden="true"></span>
+    <nav class="wrap top-inner" aria-label="Главная навигация">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Заявка и диалог</a>
+      <a class="nav-step" id="nav-step" href="#bench">К форме <span aria-hidden="true">↘</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <video id="hero-film" class="hero-film" poster="./assets/hero.webp" data-desktop="./assets/hero.mp4" data-mobile="./assets/hero-mobile.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="wrap hero-content">
+        <p class="hero-line">MODX → amoCRM → Telegram</p>
+        <h1 id="page-title">Из заявки<br><em>в диалог.</em></h1>
+        <p class="hero-description">Оставьте контакт один раз. В демо-чате бот продолжит разговор с вашей заявки.</p>
+        <a class="hero-action" href="#bench">Начать с заявки <span aria-hidden="true">↘</span></a>
+        <button id="video-toggle" type="button" class="video-toggle" aria-controls="hero-film" hidden><span class="play-symbol" aria-hidden="true"></span><span id="video-label">Воспроизвести видео</span></button>
+      </div>
+    </section>
+
+    <section id="form-view" class="wrap" aria-labelledby="form-title">
+      <div class="intro" id="bench">
+        <p class="step">Шаг 1 из 2</p>
+        <h2 id="form-title">Заявка на консультацию</h2>
+        <p>Поля уже заполнены вымышленными данными. Стенд имитирует CRM и чат в этой вкладке.</p>
+      </div>
+      <div class="layout">
+        <form class="application card" id="lead-form">
+          <div class="field"><label for="name">Имя</label><input id="name" name="name" required maxlength="80" value="Демо-клиент" autocomplete="off"></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" required maxlength="24" type="tel" value="+7 000 000-00-00" autocomplete="off"></div>
+          <div class="field"><label for="purpose">Вопрос</label><textarea id="purpose" name="purpose" required maxlength="250" rows="3">Хочу обсудить внедрение формы</textarea></div>
+          <p class="fine">Используйте вымышленные данные из формы. Демо работает в этой вкладке и сбрасывается при перезагрузке.</p>
+          <button type="submit" id="submit-form" class="primary">Отправить заявку</button>
+          <p id="form-feedback" class="feedback" role="alert" hidden></p>
+        </form>
+
+        <aside class="handoff" id="route" aria-labelledby="handoff-title">
+          <h2 id="handoff-title">Маршрут заявки</h2>
+          <ol class="route">
+            <li><span class="route-index">1</span><div><strong>Форма MODX / FormIt</strong><small>Имя и телефон вводятся один раз</small></div></li>
+            <li><span class="route-index">2</span><div><strong>Тестовая сделка amoCRM</strong><small>Ответ имитируется в этой вкладке</small></div></li>
+            <li><span class="route-index">3</span><div><strong>Демо-бот Salebot / Telegram</strong><small>Одноразовая ссылка связывает диалог со сделкой</small></div></li>
+          </ol>
+          <div class="channel"><button type="button" class="channel-off" id="max-disabled" disabled>MAX отключён</button><a id="open-without-start" href="?view=bot">Открыть демо-бот без заявки</a></div>
+          <details class="test-options" id="test-options">
+            <summary>Проверка ошибок</summary>
+            <label for="simulate-failure"><input id="simulate-failure" type="checkbox" form="lead-form">Имитировать отказ CRM</label>
+            <label for="expire-now"><input id="expire-now" type="checkbox" form="lead-form">Создать просроченную ссылку</label>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="bot-view" class="wrap" aria-labelledby="bot-title" hidden>
+      <div class="intro">
+        <p class="step">Шаг 2 из 2</p>
+        <h1 id="bot-title" tabindex="-1">Диалог по заявке</h1>
+        <p>Демо-бот получает контекст из одноразовой ссылки.</p>
+      </div>
+      <div class="layout bot-layout">
+        <div class="conversation card">
+          <div class="chat-head"><div class="chat-avatar" aria-hidden="true">Д</div><div><h2>Демо-бот</h2><p id="chat-status" role="status">Проверяем ссылку…</p></div></div>
+          <ol class="chat-feed" id="chat-feed" tabindex="0" aria-live="polite" aria-label="Сообщения"></ol>
+          <button type="button" class="jump-latest" id="jump-latest" hidden>К новым сообщениям ↓</button>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-message">Сообщение</label>
+            <div class="composer">
+              <input id="chat-message" maxlength="500" placeholder="Напишите вопрос" autocomplete="off" required disabled>
+              <button type="submit" class="primary" id="send-message" disabled>Отправить</button>
+            </div>
+          </form>
+        </div>
+        <aside class="handoff chat-aside" aria-labelledby="link-title">
+          <h2 id="link-title">Данные заявки</h2>
+          <p id="link-state">Проверяем одноразовую ссылку.</p>
+          <a class="back-link" href="./">Вернуться к форме</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <nav class="lower-dock" aria-label="Разделы на телефоне">
+    <span class="dock-selection" aria-hidden="true"></span>
+    <a id="dock-lead" href="#bench" aria-current="location" aria-label="Заявка"><span class="dock-icon dock-lead" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Заявка</span></a>
+    <a id="dock-detail" href="#route" aria-label="Маршрут"><span class="dock-icon dock-detail" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Маршрут</span></a>
+  </nav>
+
+  <dialog id="crm-result" aria-labelledby="result-title">
+    <div class="dialog-tick" aria-hidden="true">✓</div>
+    <h2 id="result-title">Тестовая заявка принята</h2>
+    <p>Откройте демо-бота по одноразовой ссылке. Он продолжит разговор с вашей заявки.</p>
+    <a class="primary" id="open-bot" href="?view=bot" autofocus>Открыть демо-бот</a>
+    <form method="dialog"><button type="submit" class="secondary">Закрыть</button></form>
+  </dialog>
+</body>
+</html>
